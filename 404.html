@@ -4,7 +4,18 @@ title: Page not found
 permalink: /404.html
 ---
 
-<section class="pagehead wrap">
-  <h1 class="pagehead__title">Page not found</h1>
-  <p class="pagehead__lede">That link doesn't lead anywhere. Try the <a href="{{ '/' | relative_url }}">homepage</a>{% if site.posts.size > 0 %} or the <a href="{{ '/blog/' | relative_url }}">writing archive</a>{% endif %}.</p>
+<section class="window window--dialog">
+  {% include title-bar.html title="Page not found" level="h1" %}
+  <div class="window-body dialog">
+    {% include icon.html name="error" %}
+    <div>
+      <p>That link doesn't lead anywhere.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{{ '/' | relative_url }}">Homepage</a>
+        {%- if site.posts.size > 0 %}
+        <a class="btn" href="{{ '/blog/' | relative_url }}">Writing archive</a>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
 </section>

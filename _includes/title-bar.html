@@ -1,0 +1,16 @@
+{%- comment -%}
+  Window title bar. Params: icon, title, level (heading tag, default h2),
+  controls (true to add working Minimize and Close buttons; assets/js/desktop.js
+  reveals them, so they never show without JavaScript).
+{%- endcomment -%}
+{%- assign level = include.level | default: "h2" -%}
+<div class="title-bar">
+  <{{ level }} class="title-bar-text">{% if include.icon %}{% include icon.html name=include.icon %}{% endif %}<span>{{ include.title }}</span></{{ level }}>
+  {%- if include.controls %}
+  <div class="title-bar-controls" hidden>
+    <button type="button" aria-label="Minimize" data-window-action="minimize"></button>
+    <button type="button" aria-label="Maximize" disabled></button>
+    <button type="button" aria-label="Close" data-window-action="close"></button>
+  </div>
+  {%- endif %}
+</div>

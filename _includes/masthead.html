@@ -1,28 +1,39 @@
-<header class="masthead">
-  <div class="wrap masthead__inner">
-    <a class="masthead__name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+{%- comment -%} Taskbar: Start menu, one button per window, and the tray. {%- endcomment -%}
+<header class="taskbar">
+  <details class="start" id="start">
+    <summary class="start__button">{% include icon.html name="computer" %}<span>Start</span></summary>
+    <div class="start__menu window">
+      <p class="start__banner" aria-hidden="true"><span>{{ site.author.name }}</span></p>
+      <nav class="start__items" aria-label="Primary">
+        <a href="{{ '/#home' | relative_url }}">{% include icon.html name="user" %}{{ site.author.name }}</a>
+        <a href="{{ '/#about' | relative_url }}">{% include icon.html name="notepad" %}About</a>
+        <a href="{{ '/#experience' | relative_url }}">{% include icon.html name="briefcase" %}Experience</a>
+        <a href="{{ '/#work' | relative_url }}">{% include icon.html name="folder" %}Selected work</a>
+        <a href="{{ '/#education' | relative_url }}">{% include icon.html name="book" %}Education &amp; skills</a>
+        {%- if site.posts.size > 0 %}
+        <a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' %} aria-current="page"{% endif %}>{% include icon.html name="document" %}Writing</a>
+        {%- endif %}
+        <a href="{{ '/#contact' | relative_url }}">{% include icon.html name="mail" %}Contact</a>
+        <hr>
+        {%- if site.author.resume %}
+        <a href="{{ site.author.resume | relative_url }}" download>{% include icon.html name="document" %}Resume (PDF)</a>
+        {%- endif %}
+        <a href="{{ site.author.linkedin }}" rel="me noopener">{% include icon.html name="globe" %}LinkedIn</a>
+      </nav>
+    </div>
+  </details>
 
-    <nav class="nav" aria-label="Primary">
-      <a class="nav__deep" href="{{ '/#about' | relative_url }}">About</a>
-      <a class="nav__deep" href="{{ '/#experience' | relative_url }}">Experience</a>
-      <a class="nav__deep" href="{{ '/#work' | relative_url }}">Work</a>
-      {%- if site.posts.size > 0 %}
-      <a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' %} aria-current="page"{% endif %}>Writing</a>
-      {%- endif %}
-      <a href="{{ '/#contact' | relative_url }}">Contact</a>
+  <nav class="taskbar__windows" aria-label="Sections">
+    <a href="{{ '/#about' | relative_url }}">{% include icon.html name="notepad" %}<span>About</span></a>
+    <a href="{{ '/#experience' | relative_url }}">{% include icon.html name="briefcase" %}<span>Experience</span></a>
+    <a href="{{ '/#work' | relative_url }}">{% include icon.html name="folder" %}<span>Selected work</span></a>
+    <a href="{{ '/#education' | relative_url }}">{% include icon.html name="book" %}<span>Education</span></a>
+    <a href="{{ '/#contact' | relative_url }}">{% include icon.html name="mail" %}<span>Contact</span></a>
+  </nav>
 
-      <button class="theme-toggle" type="button" id="theme-toggle"
-              aria-label="Switch between light and dark mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2"/>
-          <path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.9 6.9 0 0 0 10.7 10.7z"/>
-        </svg>
-      </button>
-    </nav>
+  <div class="tray">
+    <button class="theme-toggle" type="button" id="theme-toggle"
+            aria-label="Switch between light and dark mode">{% include icon.html name="theme" %}</button>
+    <span class="tray__clock" id="clock" hidden></span>
   </div>
 </header>

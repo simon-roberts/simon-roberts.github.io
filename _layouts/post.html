@@ -3,28 +3,27 @@ layout: default
 nav: blog
 ---
 
-<article class="post wrap">
-  <header class="post__header">
-    <p class="post__meta">
-      <a href="{{ '/blog/' | relative_url }}">Writing</a>
-      {%- if page.reading_time %} &nbsp;&middot;&nbsp; {{ page.reading_time }}{% endif -%}
-    </p>
-    <h1 class="post__title">{{ page.title }}</h1>
-    {%- if page.subtitle %}
-    <p class="pagehead__lede">{{ page.subtitle }}</p>
-    {%- endif %}
-  </header>
-
-  <div class="post__body">
-    {{ content }}
+<article class="window">
+  {% include title-bar.html icon="notepad" title=page.title level="p" %}
+  <div class="window-body">
+    <div class="field post">
+      <h1>{{ page.title }}</h1>
+      {%- if page.subtitle %}
+      <p class="post__subtitle">{{ page.subtitle }}</p>
+      {%- endif %}
+      {{ content }}
+    </div>
+    <nav class="actions" aria-label="More posts">
+      <a class="btn" href="{{ '/blog/' | relative_url }}">All writing</a>
+      {%- if page.previous %}
+      <a class="btn" href="{{ page.previous.url | relative_url }}">&lt; {{ page.previous.title }}</a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="btn" href="{{ page.next.url | relative_url }}">{{ page.next.title }} &gt;</a>
+      {%- endif %}
+    </nav>
   </div>
-
-  <nav class="post__nav" aria-label="More posts">
-    {%- if page.previous %}
-    <a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>
-    {%- else %}<span></span>{% endif %}
-    {%- if page.next %}
-    <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>
-    {%- endif %}
-  </nav>
+  {%- if page.reading_time %}
+  <div class="status-bar"><p class="status-bar-field">{{ page.reading_time }}</p></div>
+  {%- endif %}
 </article>

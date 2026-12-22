@@ -1,14 +1,12 @@
-// Light / dark toggle. The stored choice wins; with nothing stored the site
-// follows the operating system.
+// Classic / dark scheme toggle. The stored choice wins; with nothing stored the
+// site shows the classic grey scheme.
 (function () {
   var root = document.documentElement;
   var button = document.getElementById('theme-toggle');
   if (!button) return;
 
   function currentTheme() {
-    var set = root.getAttribute('data-theme');
-    if (set) return set;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return root.getAttribute('data-theme') || 'light';
   }
 
   button.addEventListener('click', function () {
