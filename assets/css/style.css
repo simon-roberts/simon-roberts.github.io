@@ -230,9 +230,11 @@ legend { background: var(--surface); padding: 0 4px; font: var(--chrome)/1.35 va
 .hero { display: flex; gap: clamp(1rem, 0.5rem + 2vw, 2rem); align-items: flex-start; }
 .hero__portrait {
   flex: none;
-  width: clamp(6.5rem, 4rem + 11vw, 11rem);
+  /* 88px pixel art at exactly 2x, plus the 2px frame on each side. */
+  width: 180px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  image-rendering: pixelated;
   padding: 2px;
   box-shadow: var(--sunken);
 }
