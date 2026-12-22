@@ -12,9 +12,11 @@
 {%- endif %}
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
 
-<!-- Set the theme before first paint so there is no flash of the wrong colours. -->
+<!-- Set the theme before first paint so there is no flash of the wrong colours,
+     and flag JavaScript so phones can start with case details folded away. -->
 <script>
   (function () {
+    document.documentElement.classList.add('js');
     try {
       var saved = localStorage.getItem('theme');
       if (saved === 'light' || saved === 'dark') {

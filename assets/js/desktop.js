@@ -41,6 +41,14 @@
     if (!event.target.closest('.start') || event.target.closest('.start__menu a')) start.open = false;
   });
 
+  // --- Case studies fold on phones (style.css); this opens and closes them --
+  document.querySelectorAll('.case__toggle').forEach(function (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = toggle.closest('.case').classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  });
+
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape' || !start.open) return;
     start.open = false;

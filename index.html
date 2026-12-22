@@ -5,7 +5,7 @@ title: null
 
 <!-- ===================== Hero ===================== -->
 <section class="window" id="home">
-  {% include title-bar.html icon="user" title=site.author.name level="p" controls=true %}
+  {% include title-bar.html icon="user" title="Welcome" level="p" controls=true %}
   <div class="window-body hero">
     {%- if site.author.headshot %}
     <img class="hero__portrait" src="{{ site.author.headshot | relative_url }}"
@@ -83,13 +83,14 @@ title: null
       <article class="window case">
         {% include title-bar.html title=c.client level="p" %}
         <div class="window-body">
-          <h3 class="case__title">{{ c.title }}</h3>
-          <p>{{ c.summary }}</p>
+          <h3 class="case__title" id="case-{{ forloop.index }}">{{ c.title }}</h3>
+          <button class="case__toggle" type="button" aria-expanded="false" aria-labelledby="case-{{ forloop.index }}"></button>
+          <p class="case__more">{{ c.summary }}</p>
           {%- if c.outcome %}
           <p class="case__outcome">{{ c.outcome }}</p>
           {%- endif %}
           {%- if c.tags %}
-          <ul class="tags">
+          <ul class="tags case__more">
             {%- for tag in c.tags %}
             <li class="tag">{{ tag }}</li>
             {%- endfor %}
@@ -97,7 +98,7 @@ title: null
           {%- endif %}
         </div>
         {%- if c.employer %}
-        <div class="status-bar"><p class="status-bar-field">{{ c.employer }}</p></div>
+        <div class="status-bar case__more"><p class="status-bar-field">{{ c.employer }}</p></div>
         {%- endif %}
       </article>
       {%- endfor %}

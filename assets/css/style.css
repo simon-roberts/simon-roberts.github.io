@@ -62,10 +62,12 @@
   --edge-white: #77777c;
 }
 
-/* Fingers need bigger targets, and phone screens are dense enough to draw the
-   pixel font cleanly off its grid. */
+/* Fingers need bigger targets. 16.5px is one and a half times the pixel font's
+   grid, which lands on whole pixels on high-density screens. */
 @media (pointer: coarse), (max-width: 40rem) {
-  :root { --chrome: 14px; --control: 44px; }
+  :root { --chrome: 16.5px; --control: 44px; }
+  .taskbar__windows a.is-active { font-weight: normal; }
+  .title-bar, .btn, .taskbar { word-spacing: 0.15em; }
 }
 
 /* --------------------------------------------------------------------------
@@ -92,10 +94,6 @@ body {
   background: var(--desktop);
   color: var(--ink);
   font: 0.875rem/1.55 var(--text);
-}
-
-@media (max-width: 40rem) {
-  body { font-size: 0.9375rem; }
 }
 
 h1, h2, h3, h4 { margin: 0 0 0.4em; line-height: 1.3; text-wrap: balance; }
@@ -219,10 +217,6 @@ legend { background: var(--surface); padding: 0 4px; font: var(--chrome)/1.35 va
 .btn:focus-visible { outline: 1px dotted currentColor; outline-offset: -5px; }
 .btn:active { box-shadow: var(--pressed); }
 
-@media (max-width: 30rem) {
-  .btn { flex: 1 1 100%; }
-}
-
 /* --------------------------------------------------------------------------
    Sections
    -------------------------------------------------------------------------- */
@@ -242,11 +236,6 @@ legend { background: var(--surface); padding: 0 4px; font: var(--chrome)/1.35 va
 .hero__role { font: bold var(--chrome)/1.35 var(--pixel); color: var(--ink-soft); }
 .hero__lede { font-size: 1.0625rem; max-width: 34rem; }
 
-@media (max-width: 40rem) {
-  .hero { flex-direction: column; }
-  .hero__title { font-size: 28px; }
-}
-
 .prose p { max-width: 42rem; }
 
 .sublabel { font: bold var(--chrome)/1.35 var(--pixel); margin: 1.1rem 0 0.4rem; }
@@ -261,11 +250,6 @@ legend { background: var(--surface); padding: 0 4px; font: var(--chrome)/1.35 va
 .role__notes { margin: 0; padding-left: 1.1rem; list-style: square; }
 .role__notes li + li { margin-top: 0.3rem; }
 
-@media (max-width: 40rem) {
-  .role { grid-template-columns: 1fr; }
-  .role__when { padding: 0; }
-}
-
 .cases {
   display: grid;
   gap: 0.75rem;
@@ -275,6 +259,8 @@ legend { background: var(--surface); padding: 0 4px; font: var(--chrome)/1.35 va
 .case { display: flex; flex-direction: column; }
 .case .window-body { flex: 1; display: flex; flex-direction: column; margin: 0.75rem; }
 .case__outcome { background: var(--field); box-shadow: var(--status); padding: 0.45rem 0.6rem; font-weight: bold; }
+
+.case__toggle { display: none; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin: auto 0 0; padding: 0; list-style: none; }
 .tag { box-shadow: var(--status); padding: 3px 6px; font: var(--chrome)/1.35 var(--pixel); }
@@ -410,6 +396,106 @@ legend { background: var(--surface); padding: 0 4px; font: var(--chrome)/1.35 va
 }
 .start__items a:hover, .start__items a:focus-visible { background: var(--title-from); color: #fff; }
 .start__items hr { margin: 3px 2px; border: 0; border-top: 1px solid var(--edge-dark); border-bottom: 1px solid var(--edge-white); }
+
+/* --------------------------------------------------------------------------
+   Phones. One frame per section, text close to full width, and case studies
+   folded to their headline and result until tapped.
+   -------------------------------------------------------------------------- */
+
+@media screen and (max-width: 40rem) {
+  :root { --gap: 6px; --text: Arial, Helvetica, sans-serif; }
+
+  body { font-size: 1rem; line-height: 1.5; }
+
+  /* The title bar stays put while its section scrolls, so you always know
+     where you are. Window buttons are left to larger screens. */
+  main > .window > .title-bar { position: sticky; top: 0; z-index: 10; padding: 5px 6px; }
+  .title-bar-controls, main > .window > .status-bar, .dialog > .icon { display: none; }
+
+  .window-body { margin: 14px 12px; }
+  #about > .window-body, #experience > .window-body, #work > .window-body { margin: 0; }
+  .field { box-shadow: none; padding: 14px 12px; }
+
+  /* Photo beside the name, then full-width text and one row of buttons. */
+  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; }
+  .hero > div { display: contents; }
+  .hero__portrait { width: 92px; grid-row: 1 / span 2; }
+  .hero__title { align-self: end; margin: 0 0 6px; line-height: 1; }
+  .hero__role { margin: 0; }
+  .hero__lede, .hero .actions { grid-column: 1 / -1; }
+  .hero__lede { margin: 14px 0 0; }
+
+  .actions { gap: 6px; margin-top: 14px; }
+  .btn { flex: 1 1 0; min-width: 0; padding: 6px 4px; text-align: center; overflow-wrap: normal; }
+  .hero .btn { flex-direction: column; gap: 4px; min-height: 56px; }
+  .dialog > div { flex: 1; min-width: 0; }
+  .dialog .btn--primary { flex-basis: 100%; }
+
+  .sublabel { margin: 0; padding: 10px 12px 8px; }
+  .roles, .roles--compact { gap: 0; }
+  .role { grid-template-columns: 1fr; gap: 0; }
+  .role + .role { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--edge-light); }
+  .role__when { padding: 0; }
+  .role__title { font-size: 1.0625rem; }
+  .role__org { margin-bottom: 0.4rem; }
+
+  #work > .window-body > .prose { margin: 0; padding: 12px; }
+  .cases { display: block; margin: 0; background: var(--field); }
+  .case { position: relative; background: none; box-shadow: none; padding: 14px 12px; }
+  .case + .case { border-top: 1px solid var(--edge-light); }
+  .case .window-body { margin: 0; }
+  .case .title-bar { background: none; padding: 0; font: 0.875rem/1.4 var(--text); word-spacing: 0; }
+  .case .title-bar-text { padding: 0; margin: 0 44px 0 0; color: var(--ink-soft); font-weight: normal; }
+  .case__title { margin: 0 44px 0.4rem 0; font-size: 1.0625rem; }
+  .case__outcome { margin: 0; padding: 0; background: none; box-shadow: none; font-weight: normal; }
+  .case.is-open .case__outcome { margin-top: 0.2rem; font-weight: bold; }
+  .case .status-bar { margin: 8px 0 0; font: 0.875rem/1.4 var(--text); color: var(--ink-soft); }
+  .case .status-bar-field { box-shadow: none; padding: 0; }
+  .tags { gap: 0; margin-top: 8px; font-size: 0.875rem; color: var(--ink-soft); }
+  .tag { box-shadow: none; padding: 0; font: inherit; }
+  .tag:not(:last-child)::after { content: ",\00a0"; }
+
+  /* Folded state: tapping anywhere on the entry opens or closes it. */
+  .js .case:not(.is-open) .case__more { display: none; }
+  .js .case__toggle {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  .case__toggle:focus:not(:focus-visible) { outline: none; }
+  .js .case__toggle::before {
+    content: "+";
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    background: var(--surface);
+    box-shadow: var(--raised);
+    color: var(--ink);
+    font: bold 18px/24px var(--text);
+  }
+  .js .case.is-open .case__toggle::before { content: "\2212"; box-shadow: var(--pressed); }
+
+  .facts { gap: 0; margin: 0; background: var(--field); }
+  fieldset { border: 0; box-shadow: none; padding: 14px 12px; }
+  fieldset + fieldset { border-top: 1px solid var(--edge-light); }
+  legend { float: left; width: 100%; margin-bottom: 6px; padding: 0; background: none; color: var(--ink-soft); font: 0.875rem/1.4 var(--text); }
+  .fact { clear: both; }
+
+  /* Only the section being read is shown in the taskbar. */
+  .taskbar__windows { visibility: visible; }
+  .taskbar__windows a:not(.is-active) { display: none; }
+  .taskbar__windows a { flex-basis: auto; }
+}
 
 /* --------------------------------------------------------------------------
    Print. Makes Cmd-P a usable resume.
