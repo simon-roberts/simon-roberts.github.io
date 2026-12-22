@@ -127,23 +127,33 @@ To draft without publishing, add `published: false` to the front matter.
 
 ## 4. Swapping the headshot
 
-Replace `assets/img/headshot.jpg` with your own photo, keeping the filename.
-Square, at least 640 by 640, and it will be cropped to a circle. To run without
-a photo, delete the `headshot:` line in `_config.yml` and the portrait
-disappears.
+The homepage portrait is `assets/img/simon-roberts-retro.png`, a 176 by 176 pixel
+version of the photo, dithered to the 216-colour web-safe palette. To change it,
+replace that file with another 176 by 176 image. To go back to a normal
+photo, point `headshot:` in `_config.yml` at it and remove
+`image-rendering: pixelated` from `.hero__portrait` in `assets/css/style.css`.
+To run without a photo, delete the `headshot:` line.
+
+Link previews on LinkedIn and Slack use the original photo, set by `image:` under
+`defaults:` in `_config.yml`.
 
 ---
 
 ## 5. Things worth knowing
 
-- **Dark mode** follows the visitor's system setting, and the toggle in the
-  header overrides it. The choice is remembered in their browser.
+- **The look** comes from [98.css](https://github.com/jdan/98.css) 0.1.21, stored
+  unmodified in `assets/98css/` with its licences. The desktop, taskbar, page
+  layout and dark scheme are in `assets/css/style.css`.
+- **Windows.** Each homepage section is a window that visitors can minimize or
+  close. The Start menu and taskbar bring closed windows back, and so does
+  reloading the page.
+- **Dark mode** is off by default. The toggle beside the clock turns it on, and
+  the choice is remembered in the visitor's browser.
 - **Print.** `Cmd/Ctrl-P` on the homepage produces a clean resume, with
   navigation, buttons and the footer stripped out automatically.
-- **The accent colour** is `--accent` at the top of `assets/css/style.css`,
-  defined twice, once for light and once for dark. Change those two values and
-  the whole site reskins. The favicon in `assets/img/favicon.svg` has the same
-  colour hard-coded.
+- **Colours** are variables at the top of `assets/css/style.css`, defined twice,
+  once for the classic scheme and once for dark. `--desktop` is the teal
+  background. The favicon in `assets/img/favicon.svg` has its colours hard-coded.
 - **RSS** is generated at `/feed.xml` and a sitemap at `/sitemap.xml`.
 - **A custom domain** later: add a `CNAME` file containing just the domain, set
   `url:` in `_config.yml` to match, and point DNS at GitHub Pages.
