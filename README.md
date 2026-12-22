@@ -127,9 +127,9 @@ To draft without publishing, add `published: false` to the front matter.
 
 ## 4. Swapping the headshot
 
-The homepage portrait is `assets/img/simon-roberts-retro.png`, an 88 by 88 pixel,
-16-colour version of the photo, shown at double size with hard pixel edges. To
-change it, replace that file with another 88 by 88 image. To go back to a normal
+The homepage portrait is `assets/img/simon-roberts-retro.png`, a 176 by 176 pixel
+version of the photo, dithered to the 216-colour web-safe palette. To change it,
+replace that file with another 176 by 176 image. To go back to a normal
 photo, point `headshot:` in `_config.yml` at it and remove
 `image-rendering: pixelated` from `.hero__portrait` in `assets/css/style.css`.
 To run without a photo, delete the `headshot:` line.
